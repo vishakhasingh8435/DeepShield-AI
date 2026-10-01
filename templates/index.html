@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050912"><title>DeepShield AI — Image Authenticity Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="bg-grid"></div><div class="orb orb-a"></div><div class="orb orb-b"></div>
+<header class="nav">
+  <a class="brand" href="#"><span class="brand-mark">DS</span><span>DeepShield <em>AI</em></span></a>
+  <div class="nav-links"><a href="#how">How it works</a><a href="#results">Analysis</a><span class="live"><i></i> SYSTEM ONLINE</span></div>
+</header>
+<main>
+<section class="hero">
+  <div class="eyebrow"><span>◈</span> DIGITAL FORENSICS PLATFORM <b>v2.0</b></div>
+  <h1>See beyond the pixels.<br><span>Verify the image.</span></h1>
+  <p>DeepShield AI combines a Vision Transformer with metadata and forensic signals to assess whether an image is AI-generated or human-created.</p>
+  <div class="hero-stats"><div><b>AI</b><span>Pixel intelligence</span></div><div><b>EXIF</b><span>Metadata inspection</span></div><div><b>JSON</b><span>Evidence report</span></div></div>
+</section>
+<section class="scanner-wrap">
+ <div class="section-label"><span>01</span> IMAGE SCANNER <i></i><small>SECURE LOCAL ANALYSIS</small></div>
+ <section class="scanner panel">
+   <div id="drop" class="drop">
+     <div class="scan-corners"></div><div class="upload-icon"><span>↑</span></div>
+     <div class="drop-copy"><h2>Upload evidence</h2><p>Drag & drop an image into the secure analysis zone</p><small>PNG · JPG · JPEG · WEBP &nbsp;|&nbsp; MAX 12 MB</small></div>
+     <input id="file" type="file" accept="image/png,image/jpeg,image/webp">
+     <button id="choose" class="secondary">Browse files <span>↗</span></button><div id="name"></div>
+   </div>
+   <div class="scan-bottom"><div class="privacy"><span>⌁</span> File is processed locally by this application</div><button id="go" class="primary" disabled><span>Run DeepShield Scan</span><b>→</b></button></div>
+   <div id="status" class="status"></div><div id="load" class="hidden loader"><i></i></div>
+ </section>
+</section>
+<section id="results" class="results hidden">
+ <div class="section-label"><span>02</span> FORENSIC ASSESSMENT <i></i><small>ANALYSIS OUTPUT</small></div>
+ <div class="top-grid">
+  <div class="panel verdict-panel"><div class="mini-label"><i></i> FINAL ASSESSMENT</div><h2 id="verdict">—</h2><p id="disc"></p><div class="confidence-line"><span>ANALYSIS STATUS</span><b>COMPLETE</b></div></div>
+  <div class="panel score-panel"><div class="score-ring"><div><b id="score">0</b><small>/100</small></div></div><div><div class="mini-label">RISK SCORE</div><h3 id="risk">—</h3><p>Combined evidence signal</p></div></div>
+ </div>
+ <div class="metrics">
+  <div class="panel metric"><div class="mini-label">AI PROBABILITY <span>01</span></div><strong id="ai">—</strong><div class="bar"><i id="aibar"></i></div><p id="aiverdict"></p></div>
+  <div class="panel metric"><div class="mini-label">REAL PROBABILITY <span>02</span></div><strong id="real">—</strong><div class="bar realbar"><i id="realbar"></i></div><p>Estimated human / real probability.</p></div>
+  <div class="panel metric"><div class="mini-label">DETECTION ENGINE <span>03</span></div><strong>Ensemble</strong><p id="model"></p><div class="engine"><i></i> MODELS READY</div></div>
+ </div>
+ <div class="cols">
+  <div class="panel"><div class="panel-title"><span class="title-icon">▦</span><h3>Image intelligence</h3></div><div id="info" class="data-list"></div></div>
+  <div class="panel"><div class="panel-title"><span class="title-icon">⌁</span><h3>Provenance & metadata</h3></div><div id="prov" class="data-list"></div></div>
+ </div>
+ <div class="panel full"><div class="panel-title"><span class="title-icon">!</span><h3>Why this result?</h3><span class="title-note">SUPPORTING EVIDENCE</span></div><div id="ind"></div></div>
+ <div class="panel full"><div class="panel-title"><span class="title-icon">◌</span><h3>Model predictions</h3><span class="title-note">RAW OUTPUT</span></div><div id="pred" class="pred"></div></div>
+ <div class="actions"><a id="report" class="primary" download>Download JSON report <b>↓</b></a><button id="new" class="secondary">Analyze another image</button></div>
+</section>
+<section id="how" class="how">
+ <div class="section-label"><span>03</span> INTELLIGENCE PIPELINE <i></i><small>FOUR EVIDENCE LAYERS</small></div>
+ <h2>One scan. <span>Multiple signals.</span></h2>
+ <p class="how-intro">No single clue tells the whole story. DeepShield combines model inference with technical evidence so the result is easier to understand and investigate.</p>
+ <div class="howgrid">
+  <div class="how-card"><b>01</b><div class="how-icon">◉</div><h3>AI vision model</h3><p>A Vision Transformer examines image pixels for patterns associated with generated and human-created imagery.</p></div>
+  <div class="how-card"><b>02</b><div class="how-icon">⌁</div><h3>Metadata scan</h3><p>Creator, software, camera and EXIF fields are inspected for provenance clues.</p></div>
+  <div class="how-card"><b>03</b><div class="how-icon">⌬</div><h3>Forensic signals</h3><p>Technical image characteristics are treated as supporting evidence rather than proof.</p></div>
+  <div class="how-card"><b>04</b><div class="how-icon">✓</div><h3>Evidence report</h3><p>Signals are combined into a transparent probabilistic assessment and JSON report.</p></div>
+ </div>
+</section>
+</main>
+<footer><span>DEEPSHIELD AI</span><small>Educational Cybersecurity & Digital Forensics Platform</small><small>AI detection is probabilistic — verify important findings with additional evidence.</small></footer>
+<script src="/static/script.js"></script>
+</body></html>
