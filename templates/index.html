@@ -1,69 +1,385 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050912"><title>DeepShield AI — Image Authenticity Intelligence</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/static/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050912">
+  <title>DeepShield AI — Explainable Image Forgery Detection & Digital Evidence Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-<div class="bg-grid"></div><div class="orb orb-a"></div><div class="orb orb-b"></div>
-<header class="nav">
-  <a class="brand" href="#"><span class="brand-mark">DS</span><span>DeepShield <em>AI</em></span></a>
-  <div class="nav-links"><a href="#how">How it works</a><a href="#results">Analysis</a><span class="live"><i></i> SYSTEM ONLINE</span></div>
-</header>
-<main>
-<section class="hero">
-  <div class="eyebrow"><span>◈</span> DIGITAL FORENSICS PLATFORM <b>v2.0</b></div>
-  <h1>See beyond the pixels.<br><span>Verify the image.</span></h1>
-  <p>DeepShield AI combines a Vision Transformer with metadata and forensic signals to assess whether an image is AI-generated or human-created.</p>
-  <div class="hero-stats"><div><b>AI</b><span>Pixel intelligence</span></div><div><b>EXIF</b><span>Metadata inspection</span></div><div><b>JSON</b><span>Evidence report</span></div></div>
-</section>
-<section class="scanner-wrap">
- <div class="section-label"><span>01</span> IMAGE SCANNER <i></i><small>SECURE LOCAL ANALYSIS</small></div>
- <section class="scanner panel">
-   <div id="drop" class="drop">
-     <div class="scan-corners"></div><div class="upload-icon"><span>↑</span></div>
-     <div class="drop-copy"><h2>Upload evidence</h2><p>Drag & drop an image into the secure analysis zone</p><small>PNG · JPG · JPEG · WEBP &nbsp;|&nbsp; MAX 12 MB</small></div>
-     <input id="file" type="file" accept="image/png,image/jpeg,image/webp">
-     <button id="choose" class="secondary">Browse files <span>↗</span></button><div id="name"></div>
-   </div>
-   <div class="scan-bottom"><div class="privacy"><span>⌁</span> File is processed locally by this application</div><button id="go" class="primary" disabled><span>Run DeepShield Scan</span><b>→</b></button></div>
-   <div id="status" class="status"></div><div id="load" class="hidden loader"><i></i></div>
- </section>
-</section>
-<section id="results" class="results hidden">
- <div class="section-label"><span>02</span> FORENSIC ASSESSMENT <i></i><small>ANALYSIS OUTPUT</small></div>
- <div class="top-grid">
-  <div class="panel verdict-panel"><div class="mini-label"><i></i> FINAL ASSESSMENT</div><h2 id="verdict">—</h2><p id="disc"></p><div class="confidence-line"><span>ANALYSIS STATUS</span><b>COMPLETE</b></div></div>
-  <div class="panel score-panel"><div class="score-ring"><div><b id="score">0</b><small>/100</small></div></div><div><div class="mini-label">RISK SCORE</div><h3 id="risk">—</h3><p>Combined evidence signal</p></div></div>
- </div>
- <div class="metrics">
-  <div class="panel metric"><div class="mini-label">AI PROBABILITY <span>01</span></div><strong id="ai">—</strong><div class="bar"><i id="aibar"></i></div><p id="aiverdict"></p></div>
-  <div class="panel metric"><div class="mini-label">REAL PROBABILITY <span>02</span></div><strong id="real">—</strong><div class="bar realbar"><i id="realbar"></i></div><p>Estimated human / real probability.</p></div>
-  <div class="panel metric"><div class="mini-label">DETECTION ENGINE <span>03</span></div><strong>Ensemble</strong><p id="model"></p><div class="engine"><i></i> MODELS READY</div></div>
- </div>
- <div class="cols">
-  <div class="panel"><div class="panel-title"><span class="title-icon">▦</span><h3>Image intelligence</h3></div><div id="info" class="data-list"></div></div>
-  <div class="panel"><div class="panel-title"><span class="title-icon">⌁</span><h3>Provenance & metadata</h3></div><div id="prov" class="data-list"></div></div>
- </div>
- <div class="panel full"><div class="panel-title"><span class="title-icon">!</span><h3>Why this result?</h3><span class="title-note">SUPPORTING EVIDENCE</span></div><div id="ind"></div></div>
- <div class="panel full"><div class="panel-title"><span class="title-icon">◌</span><h3>Model predictions</h3><span class="title-note">RAW OUTPUT</span></div><div id="pred" class="pred"></div></div>
- <div class="actions"><a id="report" class="primary" download>Download JSON report <b>↓</b></a><button id="new" class="secondary">Analyze another image</button></div>
-</section>
-<section id="how" class="how">
- <div class="section-label"><span>03</span> INTELLIGENCE PIPELINE <i></i><small>FOUR EVIDENCE LAYERS</small></div>
- <h2>One scan. <span>Multiple signals.</span></h2>
- <p class="how-intro">No single clue tells the whole story. DeepShield combines model inference with technical evidence so the result is easier to understand and investigate.</p>
- <div class="howgrid">
-  <div class="how-card"><b>01</b><div class="how-icon">◉</div><h3>AI vision model</h3><p>A Vision Transformer examines image pixels for patterns associated with generated and human-created imagery.</p></div>
-  <div class="how-card"><b>02</b><div class="how-icon">⌁</div><h3>Metadata scan</h3><p>Creator, software, camera and EXIF fields are inspected for provenance clues.</p></div>
-  <div class="how-card"><b>03</b><div class="how-icon">⌬</div><h3>Forensic signals</h3><p>Technical image characteristics are treated as supporting evidence rather than proof.</p></div>
-  <div class="how-card"><b>04</b><div class="how-icon">✓</div><h3>Evidence report</h3><p>Signals are combined into a transparent probabilistic assessment and JSON report.</p></div>
- </div>
-</section>
-</main>
-<footer><span>DEEPSHIELD AI</span><small>Educational Cybersecurity & Digital Forensics Platform</small><small>AI detection is probabilistic — verify important findings with additional evidence.</small></footer>
-<script src="/static/script.js"></script>
-</body></html>
+  <div class="bg-grid"></div>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+
+  <!-- NAVIGATION -->
+  <header class="nav">
+    <a class="brand" href="#">
+      <span class="brand-mark">DS</span>
+      <span>DeepShield <em>AI</em></span>
+    </a>
+    <div class="nav-links">
+      <a href="#scanner">Scanner</a>
+      <a href="#forgery-zone">Forgery Detection</a>
+      <a href="#evidence-zone">Digital Evidence</a>
+      <a href="#ai-zone">AI Ensemble</a>
+      <a href="#how">Methodology</a>
+      <span class="live"><i></i> ENGINE v2.5 ACTIVE</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="eyebrow">
+        <span>◈</span> FORENSIC DIGITAL EVIDENCE PLATFORM <b>v2.5</b>
+      </div>
+      <h1>Explainable Image Forgery Detection<br><span>& Digital Evidence Analysis</span></h1>
+      <p>
+        DeepShield AI pairs a calibrated multi-model Vision Transformer ensemble with 
+        Error Level Analysis (ELA), sensor noise inconsistency mapping, binary container verification, 
+        and cryptographic chain-of-custody tracking.
+      </p>
+      <div class="hero-stats">
+        <div><b>ELA</b><span>Compression forensics</span></div>
+        <div><b>PRNU</b><span>Noise inconsistency</span></div>
+        <div><b>SHA-256</b><span>Chain of custody</span></div>
+        <div><b>ViT + SDXL</b><span>AI pixel intelligence</span></div>
+      </div>
+    </section>
+
+    <!-- SCANNER SECTION -->
+    <section id="scanner" class="scanner-wrap">
+      <div class="section-label">
+        <span>01</span> FORENSIC INGESTION & SCANNER <i></i><small>SECURE LOCAL EVIDENCE PIPELINE</small>
+      </div>
+      <section class="scanner panel">
+        <div id="drop" class="drop">
+          <div class="scan-corners"></div>
+          <div class="upload-icon"><span>↑</span></div>
+          <div class="drop-copy">
+            <h2>Select Digital Evidence Image</h2>
+            <p>Drag & drop target image or click to select from local storage</p>
+            <small>SUPPORTED: PNG · JPG · JPEG · WEBP &nbsp;|&nbsp; MAX FILE SIZE: 16 MB</small>
+          </div>
+          <input id="file" type="file" accept="image/png,image/jpeg,image/webp">
+          <button id="choose" class="secondary" type="button">Browse Local Evidence <span>↗</span></button>
+          <div id="name"></div>
+        </div>
+
+        <div class="scan-bottom">
+          <div class="privacy">
+            <span>⌁</span> Local sandbox analysis: Cryptographic hashes, forensic residual maps, and model inference execute on this system.
+          </div>
+          <button id="go" class="primary" type="button" disabled>
+            <span>Run DeepShield Forensic Scan</span><b>→</b>
+          </button>
+        </div>
+
+        <div id="status" class="status"></div>
+        <div id="load" class="hidden loader"><i></i></div>
+      </section>
+    </section>
+
+    <!-- RESULTS SECTION -->
+    <section id="results" class="results hidden">
+      <div class="section-label">
+        <span>02</span> FORENSIC EXAMINATION REPORT <i></i><small id="case-badge">CASE ID: INITIALIZING</small>
+      </div>
+
+      <!-- EXECUTIVE VERDICT & RISK SUMMARY -->
+      <div class="top-grid">
+        <div class="panel verdict-panel">
+          <div class="mini-label">
+            <i></i> EXECUTIVE FORENSIC FINDING
+            <span class="case-tag" id="disp-case-id">DS-CASE</span>
+          </div>
+          <h2 id="verdict">—</h2>
+          <p id="risk-summary-text"></p>
+          <div class="summary-bullets" id="summary-bullets"></div>
+          <div class="confidence-line">
+            <span>CHAIN OF CUSTODY INTEGRITY</span>
+            <b id="integrity-badge">VERIFIED CRYPTOGRAPHIC BASELINE</b>
+          </div>
+        </div>
+
+        <div class="panel score-panel">
+          <div class="score-ring">
+            <div>
+              <b id="score">0</b>
+              <small>/100</small>
+            </div>
+          </div>
+          <div>
+            <div class="mini-label">AUTHENTICITY RISK INDEX</div>
+            <h3 id="risk">—</h3>
+            <p>Synthesized across AI probabilities, ELA anomaly ratio, and noise dispersion.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- THREE CORE METRIC DIALS -->
+      <div class="metrics">
+        <div class="panel metric">
+          <div class="mini-label">AI SYNTHETIC LIKELIHOOD <span>01</span></div>
+          <strong id="ai">—</strong>
+          <div class="bar"><i id="aibar"></i></div>
+          <p id="aiverdict"></p>
+        </div>
+
+        <div class="panel metric">
+          <div class="mini-label">IMAGE FORGERY / SPLICING RISK <span>02</span></div>
+          <strong id="forgery-stat">—</strong>
+          <div class="bar forgerybar"><i id="forgerybar"></i></div>
+          <p id="forgery-verdict-text"></p>
+        </div>
+
+        <div class="panel metric">
+          <div class="mini-label">CAMERA & PROVENANCE RATING <span>03</span></div>
+          <strong id="prov-rating-stat" style="font-size: 20px;">—</strong>
+          <div class="bar realbar"><i id="realbar"></i></div>
+          <p id="prov-note-text"></p>
+        </div>
+      </div>
+
+      <!-- EXPLAINABLE IMAGE FORGERY DETECTION ZONE -->
+      <div id="forgery-zone" class="section-break">
+        <div class="section-label">
+          <span>03</span> EXPLAINABLE IMAGE FORGERY DETECTION <i></i><small>VISUAL HEATMAPS & LOCALIZATION</small>
+        </div>
+      </div>
+
+      <div class="panel full">
+        <div class="panel-title">
+          <span class="title-icon">▦</span>
+          <div>
+            <h3>Tri-Perspective Forensic Visualizer</h3>
+            <small class="sub-heading">Compare original image against Error Level Analysis (ELA) and Sensor Noise Residuals</small>
+          </div>
+          <div class="viz-toggle-buttons">
+            <button type="button" class="tab-btn active" data-view="grid">Tri-Grid View</button>
+            <button type="button" class="tab-btn" data-view="original">Original Image</button>
+            <button type="button" class="tab-btn" data-view="ela">ELA Heatmap</button>
+            <button type="button" class="tab-btn" data-view="noise">Noise Residual</button>
+          </div>
+        </div>
+
+        <!-- Heatmaps Grid -->
+        <div class="tri-view-grid" id="tri-view">
+          <div class="view-card" id="card-orig">
+            <div class="view-header">
+              <span>01. ORIGINAL EVIDENCE</span>
+              <small id="orig-dims">—</small>
+            </div>
+            <div class="img-frame">
+              <img id="img-original" src="" alt="Original Evidence">
+            </div>
+            <div class="view-footer">Submitted evidence artifact</div>
+          </div>
+
+          <div class="view-card" id="card-ela">
+            <div class="view-header">
+              <span>02. ERROR LEVEL ANALYSIS (ELA)</span>
+              <span class="badge" id="ela-badge">COMPRESSION MAP</span>
+            </div>
+            <div class="img-frame">
+              <img id="img-ela" src="" alt="Error Level Analysis Heatmap">
+            </div>
+            <div class="view-footer">
+              <span id="ela-metrics-foot">Mean Error: — | Anomaly Ratio: —</span>
+            </div>
+          </div>
+
+          <div class="view-card" id="card-noise">
+            <div class="view-header">
+              <span>03. SENSOR NOISE DISTRIBUTION</span>
+              <span class="badge" id="noise-badge">PRNU / RESIDUAL</span>
+            </div>
+            <div class="img-frame">
+              <img id="img-noise" src="" alt="Sensor Pattern Noise Residual Heatmap">
+            </div>
+            <div class="view-footer">
+              <span id="noise-metrics-foot">Dispersion CV: — | Outlier Blocks: —</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Forensic Explanations -->
+        <div class="explainability-cards">
+          <div class="explain-card">
+            <div class="explain-icon">⌬</div>
+            <h4>Error Level Analysis (ELA) Breakdown</h4>
+            <p id="ela-explain-body">Evaluating compression discrepancies...</p>
+            <div class="explain-stats" id="ela-stats-row"></div>
+          </div>
+
+          <div class="explain-card">
+            <div class="explain-icon">⌁</div>
+            <h4>Sensor Noise Consistency Breakdown</h4>
+            <p id="noise-explain-body">Evaluating high-frequency sensor noise floor...</p>
+            <div class="explain-stats" id="noise-stats-row"></div>
+          </div>
+        </div>
+
+        <!-- Splicing & Forgery Indicators List -->
+        <div class="forgery-indicators-wrap">
+          <div class="mini-label">EVIDENTIARY FORGERY SIGNALS</div>
+          <div id="forgery-ind-list"></div>
+        </div>
+      </div>
+
+      <!-- DIGITAL EVIDENCE & CHAIN OF CUSTODY ZONE -->
+      <div id="evidence-zone" class="section-break">
+        <div class="section-label">
+          <span>04</span> DIGITAL EVIDENCE ANALYSIS <i></i><small>CRYPTOGRAPHY, CONTAINER & PROVENANCE</small>
+        </div>
+      </div>
+
+      <div class="cols">
+        <!-- Cryptographic Evidence & Chain of Custody -->
+        <div class="panel">
+          <div class="panel-title">
+            <span class="title-icon">⚿</span>
+            <h3>Cryptographic Chain of Custody</h3>
+            <span class="title-note">INTEGRITY BASELINE</span>
+          </div>
+
+          <div class="hash-block">
+            <div class="hash-row">
+              <span class="hash-name">SHA-256</span>
+              <code id="hash-sha256" class="hash-val">—</code>
+              <button class="copy-btn" onclick="copyHash('hash-sha256')">Copy</button>
+            </div>
+            <div class="hash-row">
+              <span class="hash-name">SHA-1</span>
+              <code id="hash-sha1" class="hash-val">—</code>
+              <button class="copy-btn" onclick="copyHash('hash-sha1')">Copy</button>
+            </div>
+            <div class="hash-row">
+              <span class="hash-name">MD5</span>
+              <code id="hash-md5" class="hash-val">—</code>
+              <button class="copy-btn" onclick="copyHash('hash-md5')">Copy</button>
+            </div>
+          </div>
+
+          <div class="data-list" id="custody-list" style="margin-top: 14px;"></div>
+        </div>
+
+        <!-- Binary Container & Magic Bytes -->
+        <div class="panel">
+          <div class="panel-title">
+            <span class="title-icon">⌁</span>
+            <h3>Binary Container & Magic Bytes</h3>
+            <span class="title-note">HEADER VERIFICATION</span>
+          </div>
+          <div class="data-list" id="container-list"></div>
+        </div>
+      </div>
+
+      <!-- Provenance & Full Camera Metadata -->
+      <div class="panel full" style="margin-top: 16px;">
+        <div class="panel-title">
+          <span class="title-icon">◎</span>
+          <h3>Device Telemetry & EXIF Provenance</h3>
+          <span class="title-note">HARDWARE SENSORS & OPTICS</span>
+        </div>
+        <div class="meta-grid" id="meta-grid"></div>
+        <div id="software-tamper-box" class="hidden tamper-box"></div>
+      </div>
+
+      <!-- AI ENSEMBLE MODULE -->
+      <div id="ai-zone" class="section-break">
+        <div class="section-label">
+          <span>05</span> AI DETECTION ENSEMBLE <i></i><small>DUAL-MODEL INFERENCE TRANSPARENCY</small>
+        </div>
+      </div>
+
+      <div class="panel full">
+        <div class="panel-title">
+          <span class="title-icon">◌</span>
+          <h3>Neural Network Ensemble Output</h3>
+          <span class="title-note">VISION TRANSFORMER + SDXL DETECTOR</span>
+        </div>
+        <p class="model-rationale">
+          DeepShield pairs <code>dima806/ai_vs_human_generated_image_detection</code> (general ViT classifier) 
+          with <code>Organika/sdxl-detector</code> (fine-tuned diffusion detector) to mitigate concept drift 
+          against newer generative pipelines.
+        </p>
+        <div id="pred" class="pred"></div>
+      </div>
+
+      <!-- ACTIONS & EXPORT -->
+      <div class="actions">
+        <a id="report" class="primary" download>
+          <span>Download Digital Evidence JSON Report</span> <b>↓</b>
+        </a>
+        <button id="print-cert" class="secondary" type="button" onclick="window.print()">
+          <span>Print Forensic Certificate</span> <b>⎙</b>
+        </button>
+        <button id="new" class="secondary" type="button">
+          <span>Analyze Another Image</span>
+        </button>
+      </div>
+
+      <div class="disclaimer-box">
+        <b>LEGAL & FORENSIC PROTOCOL DISCLAIMER:</b>
+        <span id="disc"></span>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS / METHODOLOGY -->
+    <section id="how" class="how">
+      <div class="section-label">
+        <span>06</span> FORENSIC ARCHITECTURE <i></i><small>MULTI-SIGNAL METHODOLOGY</small>
+      </div>
+      <h2>Engineered for <span>explainable integrity.</span></h2>
+      <p class="how-intro">
+        In judicial and investigative settings, black-box AI scores alone are insufficient. 
+        DeepShield AI pairs deep neural networks with classic deterministic forensic methods 
+        so investigators can substantiate every conclusion.
+      </p>
+
+      <div class="howgrid">
+        <div class="how-card">
+          <b>01</b>
+          <div class="how-icon">⚿</div>
+          <h3>Cryptographic Hashes</h3>
+          <p>Calculates SHA-256, SHA-1, and MD5 hashes immediately upon ingestion to establish an immutable chain of custody.</p>
+        </div>
+
+        <div class="how-card">
+          <b>02</b>
+          <div class="how-icon">▦</div>
+          <h3>Error Level Analysis</h3>
+          <p>In-memory differential JPEG compression exposes localized quantization differences caused by splicing or inpainting.</p>
+        </div>
+
+        <div class="how-card">
+          <b>03</b>
+          <div class="how-icon">⌁</div>
+          <h3>Sensor Pattern Noise</h3>
+          <p>2D spatial Laplacian filtering assesses high-frequency sensor noise uniformity across grid blocks to spot composite patches.</p>
+        </div>
+
+        <div class="how-card">
+          <b>04</b>
+          <div class="how-icon">◈</div>
+          <h3>Vision Ensemble</h3>
+          <p>Dual neural network ensemble analyzes pixel-level generative artifacts to estimate AI synthetic likelihood.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>DEEPSHIELD FORENSICS AI</span>
+    <small>Explainable Digital Forensics & Media Authenticity Verification Platform</small>
+    <small>Cryptographic Integrity • Error Level Analysis • Noise Residuals • Vision Transformers</small>
+  </footer>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
